@@ -1,12 +1,9 @@
-import './App.css'
 
-function App() {
+import { RouterProvider } from 'react-router';
+import { appRouter } from './app.router';
 
-  return (
-    <>
-      <h1>Fernando inicia tu proyecto </h1>
-    </>
-  )
+export const App = () => {
+    return (
+        <RouterProvider router={appRouter} />
+    )
 }
-
-export default App
