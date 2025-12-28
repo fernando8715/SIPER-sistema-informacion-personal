@@ -1,34 +1,28 @@
 import { createBrowserRouter, Navigate } from "react-router";
 
-import { PlatformLayout } from "./plataform/layout/PlatformLayout";
-import { PersonalPage } from "./plataform/pages/personal/PersonalPage";
-import { PersonPage } from "./plataform/pages/personal/PersonPage";
+import { MainLayout } from "./admin/layout/MainLayout";
 import { CursosPage } from "./plataform/pages/cursos/CursosPage";
 import { InformacionPersonalPage } from "./plataform/pages/information/InformacionPersonalPage";
 import { CondecoracionesPage } from "./plataform/pages/condecoraciones/CondecoracionesPage";
 import { AuthLayout } from "./auth/layout/AuthLayout";
 import { LoginPage } from "./auth/pages/login/LoginPage";
 import { RegisterPage } from "./auth/pages/register/RegisterPage";
-import { AdminLayout } from "./admin/layout/AdminLayout";
 import { DashboardPage } from "./admin/pages/dashboard/DashboardPage";
-import { AdminInformacionPage } from "./admin/pages/information/AdminInformacionPage";
-import { AdminPersonalPage } from "./admin/pages/personal/AdminPersonalPage";
-import { AdminPersonPage } from "./admin/pages/personal/AdminPersonPage";
 
 
 export const appRouter = createBrowserRouter([
     //* Main routes
     {
         path: '/',
-        element: <PlatformLayout />,
+        element: <MainLayout />,
         children: [
             {
                 index: true,
-                element: <PersonalPage />
+                element: <DashboardPage />
             },
             {
                 path: 'personal/:id',
-                element: <PersonPage />
+                element: <DashboardPage />
             },
             {
                 path: 'informacionPersonal/:id',
@@ -67,36 +61,36 @@ export const appRouter = createBrowserRouter([
     },
 
     //* Admin routes
-    {
-        path: '/admin',
-        element: <AdminLayout />,
-        children: [
-            {
-                path: 'dashboard',
-                element: <DashboardPage />,
-                children: [
-                    {
-                        index: true,
-                        element: <DashboardPage />
-                    },
-                    {
-                        path: 'informacion',
-                        element: <AdminInformacionPage />
-                    },
-                    {
-                        path: 'personal',
-                        element: <AdminPersonalPage />
-                    },
-                    {
-                        path: 'person/:id',
-                        element: <AdminPersonPage />
-                    },
-                ]
-            }
-        ]
-    },
-    {
-        path: '*',
-        element: <Navigate to="/" />
-    }
+    // {
+    //     path: '/admin',
+    //     element: <AdminLayout />,
+    //     children: [
+    //         {
+    //             path: 'dashboard',
+    //             element: <DashboardPage />,
+    //             children: [
+    //                 {
+    //                     index: true,
+    //                     element: <DashboardPage />
+    //                 },
+    //                 {
+    //                     path: 'informacion',
+    //                     element: <AdminInformacionPage />
+    //                 },
+    //                 {
+    //                     path: 'personal',
+    //                     element: <AdminPersonalPage />
+    //                 },
+    //                 {
+    //                     path: 'person/:id',
+    //                     element: <AdminPersonPage />
+    //                 },
+    //             ]
+    //         }
+    //     ]
+    // },
+    // {
+    //     path: '*',
+    //     element: <Navigate to="/" />
+    // }
 ])
