@@ -115,10 +115,10 @@ export const CustomSideBar = () => {
                     </div>
                     <div>
                         <h1 className="font-bold text-lg text-sidebar-foreground">
-                            RH System
+                            SIPER
                         </h1>
                         <p className="text-xs text-sidebar-foreground/60">
-                            Gestión de Personal
+                            Sistema de Informacion Personal
                         </p>
                     </div>
                 </div>
