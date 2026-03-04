@@ -1,5 +1,5 @@
 import { Outlet } from "react-router"
-import { CustomSideBar } from "../components/dashboard/CustomSideBar"
+import { CustomSideBar } from "./CustomSideBar"
 
 
 export const MainLayout = () => {

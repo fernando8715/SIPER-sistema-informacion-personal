@@ -2,12 +2,13 @@ import { createBrowserRouter, Navigate } from "react-router";
 
 import { MainLayout } from "./admin/layout/MainLayout";
 import { CursosPage } from "./plataform/pages/cursos/CursosPage";
-import { InformacionPersonalPage } from "./plataform/pages/information/InformacionPersonalPage";
 import { CondecoracionesPage } from "./plataform/pages/condecoraciones/CondecoracionesPage";
 import { AuthLayout } from "./auth/layout/AuthLayout";
 import { LoginPage } from "./auth/pages/login/LoginPage";
 import { RegisterPage } from "./auth/pages/register/RegisterPage";
 import { DashboardPage } from "./admin/pages/dashboard/DashboardPage";
+import { ListPersonal } from "./admin/pages/personal/ListPersonal";
+import { RegistroNuevoEmpleado } from "./admin/pages/personal/RegistroNuevoEmpleado";
 
 
 export const appRouter = createBrowserRouter([
@@ -21,12 +22,12 @@ export const appRouter = createBrowserRouter([
                 element: <DashboardPage />
             },
             {
-                path: 'personal/:id',
-                element: <DashboardPage />
+                path: 'empleados',
+                element: <ListPersonal />
             },
             {
-                path: 'informacionPersonal/:id',
-                element: <InformacionPersonalPage />
+                path: 'empleados/nuevo',
+                element: <RegistroNuevoEmpleado />
             },
             {
                 path: 'cursos/:curso',

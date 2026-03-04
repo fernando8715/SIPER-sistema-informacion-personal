@@ -1,5 +1,3 @@
-import { cn } from "@/lib/utils";
-import { Icon, User, UserCheck, Users, UserStar, UserX } from "lucide-react";
 import { EstadisticaPersonalCard, type EstadisticaPersonalProps } from "./EstadisticaPersonalCard";
 
 const estadisticaPersonal: EstadisticaPersonalProps[] = [
@@ -9,11 +7,7 @@ const estadisticaPersonal: EstadisticaPersonalProps[] = [
         valueSuboficiales: 49,
         valueSoldados: 456,
         valueTotal: 512,
-        // trend: "up",
-        icon: Users,
-        iconColor: "text-primary",
-        bgColor: "bg-primary/10",
-        fontColor: "text-black-900",
+        fontColor: "text-green-400",
     },
     {
         titleCard: "efectivos",
@@ -21,11 +15,6 @@ const estadisticaPersonal: EstadisticaPersonalProps[] = [
         valueSuboficiales: 49,
         valueSoldados: 10,
         valueTotal: 10,
-        // change: "+12% este mes",
-        // trend: "up",
-        icon: UserStar,
-        iconColor: "text-primary",
-        bgColor: "bg-primary/10",
         fontColor: "text-black-900",
     },
 
@@ -35,9 +24,6 @@ const estadisticaPersonal: EstadisticaPersonalProps[] = [
         valueSuboficiales: 49,
         valueSoldados: 10,
         valueTotal: 10,
-        icon: UserCheck,
-        iconColor: "text-warning",
-        bgColor: "bg-warning/10",
         fontColor: "text-green-900",
     },
     {
@@ -46,34 +32,30 @@ const estadisticaPersonal: EstadisticaPersonalProps[] = [
         valueSuboficiales: 49,
         valueSoldados: 10,
         valueTotal: 10,
-        icon: UserX,
-        iconColor: "text-accent-foreground",
-        bgColor: "bg-accent",
         fontColor: "text-red-900",
     },
 ];
+
+const styleTitle: string = `text-sm text-black font-montserrat font-bold text-center border-l-4 `
 
 
 export const EstadisticaCard = () => {
 
     return (
-        <div className="bg-card rounded-xl border border-border px-5 py-2 shadow-soft hover:shadow-medium transition-all duration-300">
-            <div className="grid grid-rows-2 gap-y-3">
-                <div className="grid grid-cols-10">
-                    <p className="text-lg text-black font-medium text-center col-start-3 col-end-5 border-l-4">Oficiales</p>
-                    <p className="text-lg text-black font-medium text-center col-start-5 col-end-7 border-l-4">Suboficiales</p>
-                    <p className="text-lg text-black font-medium text-center col-start-7 col-end-9 border-l-4">Soldados</p>
-                    <p className="text-lg text-black font-medium text-center col-start-9 col-end-11 border-l-4">Total</p>
+        <div className="bg-card rounded-xl border border-border px-3 shadow-soft hover:shadow-medium transition-all duration-300 h-72 grid place-items-center font-montserrat">
+            <h2 className="font-bold uppercase">estadistica de personal</h2>
+            <div className="grid gap-y-3">
+                <div className="grid grid-cols-9 mb-4">
+                    <p className={`${styleTitle} col-start-3 col-end-5`}>Oficiales</p>
+                    <p className={`${styleTitle} col-start-5 col-end-7`} >Suboficiales</p>
+                    <p className={`${styleTitle} col-start-7 col-end-9`} >Soldados</p>
+                    <p className={`${styleTitle} col-start-9 col-end-0`} >Total</p>
                 </div>
 
                 {estadisticaPersonal.map(card => (
                     <EstadisticaPersonalCard key={card.titleCard} {...card} />
                 ))}
 
-                {/* <div className={cn("p-3 rounded-xl m-auto", bgColor, icon)}>
-                        <Icon className={iconColor} size={24} />
-                    </div> */}
-                {/* </div> */}
             </div>
         </div>
     );

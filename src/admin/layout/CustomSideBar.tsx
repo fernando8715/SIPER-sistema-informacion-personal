@@ -30,10 +30,10 @@ const navItems: NavItem[] = [
         href: "/",
     },
     {
-        label: "Empleados",
+        label: "Personal",
         icon: Users,
         children: [
-            { label: "Lista de Empleados", href: "/empleados", icon: Users },
+            { label: "Listado de personal", href: "/empleados", icon: Users },
             { label: "Nuevo Empleado", href: "/empleados/nuevo", icon: UserPlus },
             { label: "Información del Empleado", href: "/empleados/info/1", icon: UserCircle },
         ],
